@@ -1,0 +1,74 @@
+name: Documentation
+description: Report an issue or suggest improvements to the documentation
+title: '[Docs]: '
+labels: ['documentation']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us improve the @oxog/tui documentation!
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Documentation Issue Type
+      options:
+        - Missing documentation
+        - Incorrect documentation
+        - Unclear documentation
+        - Outdated documentation
+        - Example request
+        - Typo/Grammar
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: location
+    attributes:
+      label: Document Location
+      description: Where is the issue?
+      placeholder: |
+        - README.md - Installation section
+        - docs/API.md - Widget reference
+        - src/widgets/button.ts - JSDoc comments
+        - examples/02-box-layout.ts
+    validations:
+      required: true
+
+  - type: textarea
+    id: issue
+    attributes:
+      label: Issue Description
+      description: Please describe the documentation issue
+      placeholder: The documentation says X but should say Y...
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Improvement
+      description: How would you improve the documentation?
+      placeholder: Change the description to include...
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Code Example (if applicable)
+      description: Provide an improved code example
+      render: typescript
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirm
+      options:
+        - label: I've checked the existing documentation
+          required: true
+        - label: I'm willing to submit a PR to fix this
+          required: false

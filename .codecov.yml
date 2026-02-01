@@ -1,0 +1,56 @@
+# Codecov Configuration
+# https://docs.codecov.com/docs/codecov-yaml
+
+# Coverage configuration
+coverage:
+  precision: 2
+  round: down
+  range: "70...100"
+
+  # Status checks
+  status:
+    project:
+      default:
+        target: 80%
+        threshold: 1%
+        base: auto
+        if_ci_failed: error
+
+    patch:
+      default:
+        target: 75%
+        threshold: 5%
+        base: auto
+        if_ci_failed: error
+
+# Comment configuration
+comment:
+  layout: "reach,diff,flags,files,footer"
+  behavior: default
+  require_changes: false
+  require_base: false
+  require_head: true
+
+# Ignoring paths
+ignore:
+  - "dist/**"
+  - "node_modules/**"
+  - "**/*.d.ts"
+  - "**/*.test.ts"
+  - "examples/**"
+  - "benchmarks/**"
+
+# Flag configurations
+flags:
+  unittests:
+    paths:
+      - tests/
+    carryforward: true
+
+# Codecov AI
+# ai:
+#   enabled: true
+
+# GitHub checks
+github_checks:
+  annotations: true

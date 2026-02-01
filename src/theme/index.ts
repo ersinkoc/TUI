@@ -609,6 +609,51 @@ export const catppuccinMochaTheme: Theme = {
 }
 
 /**
+ * High Contrast theme for accessibility.
+ * Provides maximum contrast for visually impaired users.
+ */
+export const highContrastTheme: Theme = {
+  name: 'high-contrast',
+  description: 'High contrast theme for accessibility',
+  dark: true,
+  colors: {
+    primary: '#ffff00', // Yellow
+    secondary: '#00ffff', // Cyan
+    accent: '#ffffff', // White
+
+    background: '#000000', // Black
+    surface: '#000000',
+    surfaceVariant: '#000000',
+
+    text: '#ffffff', // White
+    textMuted: '#ffffff',
+    textInverse: '#000000',
+
+    success: '#00ff00', // Green
+    warning: '#ffff00', // Yellow
+    error: '#ff0000', // Red
+    info: '#00ffff', // Cyan
+
+    hover: '#333333',
+    focus: '#ffffff',
+    selected: '#333333',
+    disabled: '#666666',
+
+    border: '#ffffff',
+    borderFocus: '#ffffff',
+
+    scrollbarTrack: '#000000',
+    scrollbarThumb: '#ffffff'
+  },
+  spacing: defaultTheme.spacing,
+  borders: {
+    default: 'bold',
+    focus: 'bold',
+    radius: 0
+  }
+}
+
+/**
  * All built-in themes.
  */
 export const themes: Record<string, Theme> = {
@@ -620,7 +665,8 @@ export const themes: Record<string, Theme> = {
   gruvbox: gruvboxTheme,
   'solarized-dark': solarizedDarkTheme,
   'tokyo-night': tokyoNightTheme,
-  'catppuccin-mocha': catppuccinMochaTheme
+  'catppuccin-mocha': catppuccinMochaTheme,
+  'high-contrast': highContrastTheme
 }
 
 // ============================================================

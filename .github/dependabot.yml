@@ -1,0 +1,55 @@
+version: 2
+updates:
+  # Enable version updates for npm dependencies
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 10
+    reviewers:
+      - 'ersinkoc'
+    assignees:
+      - 'ersinkoc'
+    commit-message:
+      prefix: 'chore(deps)'
+      include: 'scope'
+    labels:
+      - 'dependencies'
+      - 'javascript'
+    ignore:
+      # Ignore major version updates for these packages
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'vitest'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'esbuild'
+        update-types: ['version-update:semver-major']
+    groups:
+      # Group development dependencies
+      dev-dependencies:
+        patterns:
+          - '@types/*'
+          - '@vitest/*'
+          - 'eslint*'
+          - 'prettier'
+          - 'tsup'
+          - 'tsx'
+        exclude-patterns:
+          - '@types/node'
+      # Group @oxog packages
+      oxog-packages:
+        patterns:
+          - '@oxog/*'
+
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    commit-message:
+      prefix: 'chore(ci)'
+    labels:
+      - 'ci'
+      - 'dependencies'

@@ -26,6 +26,26 @@
         "types": "./dist/plugins/index.d.cts",
         "default": "./dist/plugins/index.cjs"
       }
+    },
+    "./widgets": {
+      "import": {
+        "types": "./dist/widgets/index.d.ts",
+        "default": "./dist/widgets/index.js"
+      },
+      "require": {
+        "types": "./dist/widgets/index.d.cts",
+        "default": "./dist/widgets/index.cjs"
+      }
+    },
+    "./utils": {
+      "import": {
+        "types": "./dist/utils/index.d.ts",
+        "default": "./dist/utils/index.js"
+      },
+      "require": {
+        "types": "./dist/utils/index.d.cts",
+        "default": "./dist/utils/index.cjs"
+      }
     }
   },
   "files": [
@@ -40,6 +60,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:bench": "vitest bench --reporter=verbose tests/benchmark.test.ts",
     "lint": "eslint src",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
@@ -60,6 +81,7 @@
   "keywords": [
     "tui",
     "terminal",
+    "terminal-ui",
     "cli",
     "console",
     "ui",
@@ -69,7 +91,30 @@
     "plugin",
     "micro-kernel",
     "oxog",
-    "nodejs"
+    "nodejs",
+    "ncurses",
+    "termkit",
+    "dashboard",
+    "interactive",
+    "command-line",
+    "cli-app",
+    "terminal-app",
+    "console-ui",
+    "text-ui",
+    "ansi",
+    "ansi-escape",
+    "colors",
+    "styling",
+    "widgets",
+    "components",
+    "layout",
+    "flexbox",
+    "rendering",
+    "input",
+    "keyboard",
+    "mouse",
+    "themes",
+    "theming"
   ],
   "author": "Ersin Koç",
   "license": "MIT",

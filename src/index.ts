@@ -302,6 +302,7 @@ export {
   solarizedDarkTheme,
   tokyoNightTheme,
   catppuccinMochaTheme,
+  highContrastTheme,
   themes,
 
   // Utilities
@@ -458,10 +459,84 @@ export {
   createKeyParser,
   createMouseParser,
   matchKey,
-  parseKeyPattern
+  parseKeyPattern,
+
+  // Animation utilities
+  animate,
+  fadeIn,
+  fadeOut,
+  slideIn,
+  scale,
+  pulse,
+  shake,
+  bounce,
+  stagger,
+  sequence,
+  parallel,
+  keyframes,
+  springAnim,
+  transition,
+
+  // Error handler
+  createErrorHandler,
+  createError,
+  wrapError,
+  createErrorClass,
+  NetworkError,
+  InputValidationError,
+  TimeoutError,
+  NotFoundError,
+  PermissionError,
+  createErrorBoundary,
+  ErrorBoundary,
+  withTimeout,
+  retry,
+
+  // i18n utilities
+  t,
+  tp,
+  tc,
+  registerLocale,
+  setLocale,
+  getLocale,
+  getLocaleConfig,
+  getAvailableLocales,
+  hasLocale,
+  removeLocale,
+  hasTranslation,
+  addTranslations,
+  getTranslations,
+  formatDate,
+  formatTime,
+  formatRelativeTime,
+  formatNumber,
+  formatFileSize,
+  formatPercent,
+  getPluralForm,
+  plural,
+  loadTranslations,
+  createLocale,
+  mergeLocales
 } from './utils'
 
-export type { KeyParser, MouseParser, ParsedKeyPattern, BorderChars } from './utils'
+export type {
+  KeyParser,
+  MouseParser,
+  ParsedKeyPattern,
+  BorderChars,
+  AnimatableProperty,
+  AnimationTarget,
+  AnimationConfig,
+  ErrorHandler,
+  ErrorHandlerConfig,
+  ErrorContext,
+  Locale,
+  Translations,
+  TranslationVars,
+  LocaleConfig,
+  DateFormat,
+  NumberFormat
+} from './utils'
 
 // ============================================================
 // Errors

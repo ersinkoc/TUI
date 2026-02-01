@@ -1,0 +1,112 @@
+name: Feature Request
+description: Suggest an idea or enhancement
+title: '[Feature]: '
+labels: ['enhancement', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a new feature! Please fill out the following information.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: A clear and concise description of the feature
+      placeholder: Add a brief description of the feature you'd like to see
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem does this feature solve?
+      placeholder: |
+        I'm trying to build...
+        Currently, I have to...
+        This feature would allow me to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How would you like this feature to work?
+      placeholder: Describe the desired behavior and API
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative Solutions
+      description: Have you considered any alternatives or workarounds?
+      placeholder: Describe any alternative approaches or workarounds you've tried
+    validations:
+      required: false
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example Code
+      description: Show how you'd like to use this feature
+      render: typescript
+      placeholder: |
+        import { tui, box, text } from '@oxog/tui'
+
+        // Example of how the feature would be used
+        const app = tui()
+        // ...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Feature Type
+      description: What type of feature is this?
+      options:
+        - New Widget
+        - New Plugin
+        - Enhancement to existing widget
+        - Enhancement to existing plugin
+        - Documentation
+        - Developer Experience
+        - Performance
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: priority
+    attributes:
+      label: Priority
+      description: How important is this feature to you?
+      placeholder: |
+        - Critical: Blocks my current work
+        - High: Would greatly improve my workflow
+        - Medium: Nice to have
+        - Low: Minor improvement
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other information about the feature
+      placeholder: Add any other context, mockups, or references
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirm
+      options:
+        - label: I've checked existing issues and documentation
+          required: true
+        - label: I'm willing to contribute to this feature
+          required: false

@@ -285,6 +285,69 @@ export {
 
 export type { EventHandler, EventMap, IEventEmitter } from './events'
 
+// Animation utilities
+export {
+  animate,
+  fadeIn,
+  fadeOut,
+  slideIn,
+  scale,
+  pulse,
+  shake,
+  bounce,
+  stagger,
+  sequence,
+  parallel,
+  keyframes,
+  springAnim,
+  transition,
+  wait,
+  delayAnim as delay,
+  repeat,
+  loop
+} from './animations'
+
+export type {
+  AnimatableProperty,
+  AnimationTarget,
+  AnimationConfig,
+  StaggerConfig,
+  SequenceConfig,
+  SpringConfig,
+  Keyframe,
+  KeyframesConfig
+} from './animations'
+
+export { AnimationBuilder, TransitionManager } from './animations'
+
+// Error handler utilities
+export {
+  createErrorHandler,
+  ErrorHandler,
+  createError,
+  wrapError,
+  createErrorClass,
+  NetworkError,
+  InputValidationError,
+  TimeoutError,
+  NotFoundError,
+  PermissionError,
+  createErrorBoundary,
+  ErrorBoundary,
+  withTimeout,
+  retry,
+  allSettledWithErrors
+} from './error-handler'
+
+export type {
+  ErrorListener,
+  ErrorHandlerConfig,
+  ErrorContext,
+  ErrorRecovery,
+  ErrorRecoveryStrategy,
+  ErrorMiddlewareOptions
+} from './error-handler'
+
 // Logger utilities
 export {
   LogLevel,
@@ -292,11 +355,51 @@ export {
   getLogLevel,
   setLoggingEnabled,
   isLoggingEnabled,
+  setShowTimestamps,
+  isShowTimestamps,
+  setUseColors,
+  isUseColors,
   setLogHandler,
   log,
   logError,
   logWarn,
   logInfo,
   logDebug,
-  createLogger
+  createLogger,
+  isDebugEnabled,
+  getDebugNamespaces,
+  debug,
+  createDebug,
+  createDebugger
 } from './logger'
+
+// i18n utilities
+export {
+  t,
+  tp,
+  tc,
+  registerLocale,
+  setLocale,
+  getLocale,
+  getLocaleConfig,
+  getAvailableLocales,
+  hasLocale,
+  removeLocale,
+  hasTranslation,
+  addTranslations,
+  getTranslations,
+  formatDate,
+  formatTime,
+  formatRelativeTime,
+  formatNumber,
+  formatFileSize,
+  formatPercent,
+  getPluralForm,
+  plural,
+  loadTranslations,
+  createLocale,
+  mergeLocales,
+  enTranslations
+} from './i18n'
+
+export type { Locale, Translations, TranslationVars, LocaleConfig, DateFormat, NumberFormat } from './i18n'

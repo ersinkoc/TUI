@@ -144,7 +144,7 @@ describe('Logger', () => {
 
       log(LogLevel.ERROR, 'module', 'error message', 'extra')
 
-      expect(spy).toHaveBeenCalledWith('[module]', 'error message', 'extra')
+      expect(spy).toHaveBeenCalledWith('\x1b[31m[ERROR]\x1b[0m [module]', 'error message', 'extra')
       spy.mockRestore()
     })
 
@@ -155,7 +155,7 @@ describe('Logger', () => {
 
       log(LogLevel.WARN, 'module', 'warn message')
 
-      expect(spy).toHaveBeenCalledWith('[module]', 'warn message')
+      expect(spy).toHaveBeenCalledWith('\x1b[33m[WARN]\x1b[0m [module]', 'warn message')
       spy.mockRestore()
     })
 
@@ -166,7 +166,7 @@ describe('Logger', () => {
 
       log(LogLevel.INFO, 'module', 'info message')
 
-      expect(spy).toHaveBeenCalledWith('[module]', 'info message')
+      expect(spy).toHaveBeenCalledWith('\x1b[36m[INFO]\x1b[0m [module]', 'info message')
       spy.mockRestore()
     })
 
@@ -177,7 +177,7 @@ describe('Logger', () => {
 
       log(LogLevel.DEBUG, 'module', 'debug message')
 
-      expect(spy).toHaveBeenCalledWith('[module]', 'debug message')
+      expect(spy).toHaveBeenCalledWith('\x1b[90m[DEBUG]\x1b[0m [module]', 'debug message')
       spy.mockRestore()
     })
   })

@@ -3,7 +3,9 @@ import { defineConfig } from 'tsup'
 export default defineConfig({
   entry: {
     index: 'src/index.ts',
-    'plugins/index': 'src/plugins/index.ts'
+    'plugins/index': 'src/plugins/index.ts',
+    'widgets/index': 'src/widgets/index-export.ts',
+    'utils/index': 'src/utils/index-export.ts'
   },
   format: ['esm', 'cjs'],
   dts: true,

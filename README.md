@@ -1,22 +1,29 @@
 # @oxog/tui
 
-A zero-external-dependency, micro-kernel Terminal User Interface framework for Node.js.
+> Build beautiful terminal interfaces with TypeScript - A zero-dependency, micro-kernel TUI framework for Node.js
 
 [![npm version](https://img.shields.io/npm/v/@oxog/tui.svg)](https://www.npmjs.com/package/@oxog/tui)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js](https://img.shields.io/node/v/18/green.svg)](https://nodejs.org/)
+[![Coverage](https://codecov.io/gh/ersinkoc/tui/branch/main/graph/badge.svg)](https://codecov.io/gh/ersinkoc/tui)
+[![Downloads](https://img.shields.io/npm/dm/@oxog/tui.svg)](https://www.npmjs.com/package/@oxog/tui)
+[![Stars](https://img.shields.io/github/stars/ersinkoc/tui)](https://github.com/ersinkoc/tui)
+
+[![Stars](https://img.shields.io/github/stars/ersinkoc/tui?style=social)](https://github.com/ersinkoc/tui/stargazers) [![Issues](https://img.shields.io/github/issues/ersinkoc/tui)](https://github.com/ersinkoc/tui/issues) [![License](https://img.shields.io/github/license/ersinkoc/tui)](https://github.com/ersinkoc/tui) [![Twitter](https://img.shields.io/twitter/follow/ersinkoc.svg?style=social)](https://twitter.com/ersinkoc)
 
 ## Features
 
-- 🚀 **Zero external dependencies** - Only uses `@oxog/*` packages
-- 🔌 **Micro-kernel architecture** - Modular plugin system
-- 📦 **TypeScript-first** - Full type safety and IntelliSense
-- ⚡ **Differential rendering** - Optimal performance with minimal redraws
-- 🎨 **Flexbox-like layout** - Familiar layout system without yoga-layout
-- 🧩 **11 built-in widgets** - Box, Text, Input, Select, Checkbox, Progress, Spinner, Textarea, Table, Tree, Tabs
-- 🎭 **Theming support** - Built-in themes and custom theme creation
-- ⌨️ **Full input handling** - Keyboard and mouse support
-- 🔄 **Animation support** - Tweening and frame-based animations
+- 🚀 **Zero External Dependencies** - Only uses `@oxog/*` packages
+- 🔌 **Micro-kernel Architecture** - Modular plugin system for extensibility
+- 📦 **TypeScript-First** - Full type safety and excellent IntelliSense
+- ⚡ **Differential Rendering** - Optimal performance with minimal redraws
+- 🎨 **Flexbox-like Layout** - Familiar layout system without external dependencies
+- 🧩 **50+ Built-in Widgets** - Everything you need to build terminal UIs
+- 🎭 **10+ Built-in Themes** - Beautiful themes including dark, light, and high contrast
+- ⌨️ **Full Input Handling** - Comprehensive keyboard and mouse support
+- 🔄 **Animation Support** - Tweening and frame-based animations
+- ♿ **Accessible** - High contrast theme and keyboard navigation support
 
 ## Installation
 
@@ -42,8 +49,8 @@ const root = box({ flexDirection: 'column' })
   .align('center')
   .add(text('Hello, World!').fg('#00ff00').bold(true))
 
-// Handle quit
-app.on('key', event => {
+// Handle keyboard input
+app.on('key', (event) => {
   if (event.key === 'q') app.quit()
 })
 
@@ -52,218 +59,173 @@ app.mount(root)
 app.start()
 ```
 
-## Architecture
-
-@oxog/tui follows a micro-kernel architecture:
+## Terminal Output
 
 ```
-┌─────────────────────────────────────────────┐
-│                 Application                  │
-├─────────────────────────────────────────────┤
-│   Widgets (box, text, input, select, ...)   │
-├─────────────────────────────────────────────┤
-│  Plugins (renderer, layout, style, input)   │
-├─────────────────────────────────────────────┤
-│              Kernel (tui factory)           │
-└─────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────┐
+│                                                         │
+│                     Hello, World!                       │
+│                                                         │
+│                     Press q to quit                       │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
 ```
 
 ## Widgets
 
-### Box Container
+@oxog/tui includes 50+ built-in widgets:
 
-```typescript
-import { box, text } from '@oxog/tui'
+### Layout Containers
+- **Box** - Flexible container with padding, margin, border
+- **Grid** - CSS Grid-like 2D layout
+- **SplitPane** - Resizable split panels
+- **Tabs** - Tabbed navigation
+- **Accordion** - Collapsible panels
 
-const container = box()
-  .direction('row')
-  .padding(1)
-  .gap(2)
-  .border(true)
-  .add(text('Left'))
-  .add(text('Right'))
-```
+### Form Widgets
+- **Input** - Text input field
+- **Textarea** - Multi-line text editor
+- **Select** - Dropdown selection list
+- **Checkbox** - Toggle checkbox
+- **Slider** - Range slider
+- **Form** - Form with validation
 
-### Text Display
+### Data Display
+- **Text** - Styled text display
+- **Table** - Data table with sorting
+- **Tree** - Hierarchical tree view
+- **List** - Virtual scroll list
+- **DataGrid** - Advanced table with filtering
 
-```typescript
-const label = text('Hello!').fg('#ff0000').bg('#000000').bold(true).underline(true)
-```
+### Feedback Widgets
+- **Progress** - Progress bar
+- **Spinner** - Loading animation
+- **Toast** - Notification messages
+- **Modal** - Dialog windows
+- **Statusbar** - Status information
+- **Badge/Tag** - Small status indicators
+- **Tooltip** - Hover tooltips
 
-### Input Field
+### Advanced Widgets
+- **Calendar** - Date picker
+- **ColorPicker** - Color selection
+- **CommandPalette** - Quick command launcher
+- **ContextMenu** - Right-click menus
+- **Menubar** - Application menu bar
+- **Breadcrumb** - Navigation breadcrumb
+- **Wizard** - Multi-step wizard
+- **Pagination** - Data pagination
+- **SearchInput** - Search with suggestions
 
-```typescript
-const nameInput = input()
-  .placeholder('Enter your name')
-  .onChange(value => console.log('Name:', value))
-  .onSubmit(value => console.log('Submitted:', value))
-```
+### Content Widgets
+- **CodeViewer** - Syntax highlighted code
+- **MarkdownViewer** - Markdown rendering
+- **LogViewer** - Log file viewer
+- **JsonViewer** - JSON pretty printer
+- **Image** - ASCII art image display
+- **Terminal** - Embedded terminal
+- **DiffViewer** - Side-by-side diff
 
-### Select List
-
-```typescript
-const menu = select()
-  .items([
-    { label: 'Option 1', value: 'opt1' },
-    { label: 'Option 2', value: 'opt2' },
-    { label: 'Option 3', value: 'opt3' }
-  ])
-  .onChange(item => console.log('Selected:', item.value))
-```
-
-### Checkbox
-
-```typescript
-const terms = checkbox()
-  .label('I agree to the terms')
-  .checked(false)
-  .onChange(checked => console.log('Checked:', checked))
-```
-
-### Progress Bar
-
-```typescript
-const loading = progress().value(50).showPercent(true).filledChar('█').emptyChar('░')
-```
-
-### Spinner
-
-```typescript
-const loader = spinner().style('dots').label('Loading...')
-```
-
-### Textarea
-
-```typescript
-const editor = textarea().placeholder('Type here...').wrap(true).showLineNumbers(true)
-```
-
-### Table
-
-```typescript
-const data = table()
-  .columns([
-    { key: 'name', label: 'Name', width: 20 },
-    { key: 'email', label: 'Email', width: 30 }
-  ])
-  .data([
-    { name: 'Alice', email: 'alice@example.com' },
-    { name: 'Bob', email: 'bob@example.com' }
-  ])
-```
-
-### Tree View
-
-```typescript
-const files = tree()
-  .items([
-    {
-      label: 'src',
-      children: [{ label: 'index.ts' }, { label: 'utils.ts' }]
-    }
-  ])
-  .showGuides(true)
-```
-
-### Tabs
-
-```typescript
-const mainTabs = tabs()
-  .tabs([
-    { label: 'Home', content: homeBox },
-    { label: 'Settings', content: settingsBox }
-  ])
-  .position('top')
-```
+### Visualization Widgets
+- **BarChart** - Bar chart
+- **Sparkline** - Mini chart
+- **Gauge** - Gauge/meter
+- **Heatmap** - Heat map visualization
+- **Timeline** - Timeline view
+- **Kanban** - Kanban board
+- **Stopwatch** - Timer/stopwatch
 
 ## Plugins
 
-### Standard Plugins
+Extend functionality with plugins:
 
 ```typescript
 import { standardPlugins } from '@oxog/tui/plugins'
 
 const app = tui({
-  plugins: standardPlugins() // renderer, layout, style, screen, input, focus
+  plugins: [
+    ...standardPlugins(), // Core plugins
+    animationPlugin(),  // Animations
+    mousePlugin(),      // Mouse support
+    clipboardPlugin()   // Copy/paste
+  ]
 })
 ```
 
-### Individual Plugins
+### Available Plugins
+
+| Plugin | Description |
+|--------|-------------|
+| `rendererPlugin` | Differential rendering to terminal |
+| `layoutPlugin` | Flexbox-like layout engine |
+| `stylePlugin` | Theme and style resolution |
+| `inputPlugin` | Keyboard input handling |
+| `mousePlugin` | Mouse event handling |
+| `focusPlugin` | Focus management |
+| `animationPlugin` | Animation and tweening |
+| `scrollPlugin` | Scrollable content |
+| `clipboardPlugin` | Copy/paste support |
+| `screenPlugin` | Screen management |
+| `statePlugin` | Redux-like state management |
+| `shortcutsPlugin` | Keyboard shortcuts |
+| `responsivePlugin` | Responsive layouts |
+| `routerPlugin` | URL-like routing |
+
+## Theming
+
+Built-in themes:
 
 ```typescript
 import {
-  rendererPlugin,
-  layoutPlugin,
-  stylePlugin,
-  inputPlugin,
-  mousePlugin,
-  focusPlugin,
-  animationPlugin,
-  scrollPlugin,
-  clipboardPlugin,
-  screenPlugin
-} from '@oxog/tui/plugins'
+  defaultTheme,
+  lightTheme,
+  draculaTheme,
+  nordTheme,
+  monokaiTheme,
+  gruvboxTheme,
+  solarizedDarkTheme,
+  tokyoNightTheme,
+  catppuccinMochaTheme,
+  highContrastTheme
+} from '@oxog/tui'
 ```
 
-### Theming
+Create custom themes:
 
 ```typescript
-import { stylePlugin, darkTheme, lightTheme, draculaTheme, nordTheme } from '@oxog/tui/plugins'
+import { createTheme, defaultTheme } from '@oxog/tui'
 
-const app = tui({
-  plugins: [
-    // ... other plugins
-    stylePlugin({ theme: draculaTheme })
-  ]
+const myTheme = createTheme('my', defaultTheme, {
+  colors: {
+    primary: '#ff0066',
+    background: '#1a1a2e'
+  }
 })
-
-// Change theme at runtime
-app.style.setTheme(nordTheme)
 ```
 
 ## Layout System
 
-@oxog/tui uses a flexbox-like layout system:
+Flexbox-like layout:
 
 ```typescript
-const layout = box()
-  .direction('column') // or 'row', 'column-reverse', 'row-reverse'
-  .justify('center') // 'start', 'end', 'center', 'space-between', 'space-around'
-  .align('stretch') // 'start', 'end', 'center', 'stretch'
-  .gap(1) // spacing between children
-  .padding(2) // padding inside
-  .margin(1) // margin outside
-  .flex(1) // flex grow factor
-  .width(50) // fixed width
-  .height('50%') // percentage height
+box()
+  .direction('row')           // Main axis
+  .justify('center')         // Main alignment
+  .align('stretch')          // Cross alignment
+  .gap(1)                    // Spacing
+  .padding(2)                // Padding
+  .width(50)                 // Fixed width
+  .height('50%')             // Percentage height
+  .flex(1)                   // Grow factor
 ```
 
-## Event Handling
+## Documentation
 
-### Keyboard Events
-
-```typescript
-app.on('key', event => {
-  console.log(event.key) // 'a', 'Enter', 'ArrowUp', etc.
-  console.log(event.ctrl) // true if Ctrl pressed
-  console.log(event.alt) // true if Alt pressed
-  console.log(event.shift) // true if Shift pressed
-})
-
-// Or use input plugin bindings
-app.input.bind('ctrl+s', () => save())
-app.input.bind('q', () => app.quit())
-```
-
-### Mouse Events
-
-```typescript
-app.mouse.on(event => {
-  console.log(event.action) // 'click', 'scroll', 'move'
-  console.log(event.x, event.y)
-  console.log(event.button) // 'left', 'right', 'middle'
-})
-```
+- [Architecture](./docs/ARCHITECTURE.md) - System architecture and design
+- [Plugin Development](./docs/PLUGIN_DEVELOPMENT.md) - Creating custom plugins
+- [Performance Guide](./docs/PERFORMANCE.md) - Optimization techniques
+- [Accessibility Guide](./docs/ACCESSIBILITY.md) - Building accessible UIs
+- [Contributing](./CONTRIBUTING.md) - Contribution guidelines
 
 ## Examples
 
@@ -278,50 +240,49 @@ See the [examples](./examples) directory for complete examples:
 - `07-tabs.ts` - Tabbed interface
 - `08-textarea.ts` - Text editor
 - `09-theming.ts` - Theme switching
+- `comprehensive-dashboard.ts` - Full-featured dashboard
+- `app-system-monitor.ts` - System monitor app
+- `app-music-player.ts` - Music player app
+- `app-git-client.ts` - Git client app
+
+```bash
+# Run examples
+npm run example:hello
+npm run example:dashboard
+```
 
 ## API Reference
 
-### tui(options)
+### Quick API
 
-Creates a TUI application.
+| Export | Description |
+|--------|-------------|
+| `tui(options)` | Create TUI application |
+| `box(props)` | Box container widget |
+| `text(content)` | Text display widget |
+| `input(props)` | Input field widget |
+| `select(props)` | Select dropdown widget |
+| `checkbox(props)` | Checkbox widget |
+| `progress(props)` | Progress bar widget |
+| `spinner(props)` | Loading spinner widget |
+| `textarea(props)` | Textarea widget |
+| `table(props)` | Data table widget |
+| `tree(props)` | Tree view widget |
+| `tabs(props)` | Tabs widget |
+| `modal(props)` | Modal dialog widget |
+| `toast` | Toast notifications |
+| `standardPlugins()` | Get standard plugins |
 
-```typescript
-const app = tui({
-  plugins: Plugin[],      // Plugins to install
-  theme?: Theme,          // Default theme
-  title?: string,         // Terminal title
-  fps?: number            // Target frame rate (default: 60)
-})
-```
+## Contributing
 
-### TUIApp
-
-```typescript
-interface TUIApp {
-  // Properties
-  width: number
-  height: number
-  root: Node | null
-  isRunning: boolean
-
-  // Methods
-  mount(node: Node): this
-  unmount(): this
-  start(): this
-  quit(): Promise<void>
-  refresh(): this
-
-  // Events
-  on(event: string, handler: Function): this
-  off(event: string, handler: Function): this
-  emit(event: string, ...args: any[]): this
-
-  // Plugins
-  use(plugin: Plugin): this
-  getPlugin<T>(name: string): T | undefined
-}
-```
+Contributions are welcome! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
 
 ## License
 
 MIT © Ersin Koç
+
+---
+
+**Made with ❤️ by Ersin Koç**
+
+[Website](https://tui.oxog.dev) • [Documentation](https://tui.oxog.dev/docs) • [GitHub](https://github.com/ersinkoc/tui) • [npm](https://www.npmjs.com/package/@oxog/tui)
