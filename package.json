@@ -130,9 +130,9 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@oxog/emitter": "^1.0.0",
-    "@oxog/pigment": "^1.0.0",
-    "@oxog/plugin": "^1.0.0",
+    "@oxog/emitter": "^1.1.0",
+    "@oxog/pigment": "^1.0.2",
+    "@oxog/plugin": "^1.0.3",
     "@oxog/types": "^1.0.0"
   },
   "devDependencies": {
